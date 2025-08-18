@@ -1,0 +1,25 @@
+<%- include("partials/header") %>
+
+<h1>My Blog</h1>
+<a href="/compose" class="btn-new-post">+ New Post</a>
+
+<% if (posts.length > 0) { %>
+  <% posts.forEach(function(post) { %>
+    <div class="post">
+      <h2><%= post.title %></h2>
+      <p><%= post.content %></p>
+      <div class="post-actions">
+        <form action="/edit/<%= post.id %>" method="get" style="display:inline;">
+          <button type="submit">Edit</button>
+        </form>
+        <form action="/delete/<%= post.id %>" method="post" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }); %>
+<% } else { %>
+  <p>No posts available yet. <a href="/compose">Create a new post</a>.</p>
+<% } %>
+
+<%- include("partials/footer") %>
